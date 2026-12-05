@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menù delle Feste — Pizzeria La Vera Bellezza | Caserta</title>
+  <style>
+    :root {
+      --bg-top: #dcebf7;
+      --bg-mid: #edf5fc;
+      --bg-bot: #f6f0e6;
+      --surface: #fffdf9;
+      --ice-tint: #f0f7fd;
+      --ink: #241b17;
+      --muted: #65574f;
+      --accent: #8c231c;
+      --accent-dark: #5e1510;
+      --winter-blue: #1e4d78;
+      --winter-deep: #143656;
+      --gold: #c29248;
+      --border: #dfeaf3;
+      --whatsapp: #1f5a3a;
+      --call: #9e2a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 54px;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top center, rgba(255, 255, 255, 0.85), transparent 55%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 42%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid #cfe0ee;
+      border-radius: 26px;
+      box-shadow: 0 18px 42px rgba(20, 54, 86, 0.12);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, var(--winter-deep), var(--winter-blue));
+      color: #f4f9fd;
+      text-align: center;
+      padding: 10px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px 20px 18px;
+      background: linear-gradient(180deg, #f3f9fe 0%, #fffdf9 100%);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .logo-container {
+      max-width: 225px;
+      margin: 0 auto 6px;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.22) brightness(1.03);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
+      mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
+    }
+
+    .festive-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e6f1fa;
+      border: 1px solid #bcd5ea;
+      color: var(--winter-deep);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      margin: 10px 0 4px;
+      font-size: 25px;
+      color: var(--winter-deep);
+      line-height: 1.15;
+    }
+
+    .body {
+      padding: 20px 18px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .date-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .date-tab {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #b9d2e8;
+      background: #f4f9fe;
+      color: var(--winter-deep);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .date-tab.active {
+      background: var(--winter-blue);
+      color: #ffffff;
+      border-color: var(--winter-blue);
+      box-shadow: 0 6px 14px rgba(30, 77, 120, 0.22);
+    }
+
+    .menu-card {
+      background: linear-gradient(180deg, #f7fbff 0%, #fffdf9 100%);
+      border: 1.5px solid #c9ddec;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed #c8d8e6;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .menu-date {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--winter-blue);
+      margin-bottom: 3px;
+    }
+
+    .menu-heading {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .price-tag {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 6px 14px rgba(140, 35, 28, 0.2);
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .course-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .course-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e3edf5;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .course-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--winter-blue);
+      flex: 0 0 auto;
+    }
+
+    .coperto-note {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #eaf3fb;
+      color: var(--winter-deep);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .booking-box {
+      background: #faf6ef;
+      border: 1.5px solid #e5d8c5;
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .booking-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dfd3c3;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--winter-blue);
+      box-shadow: 0 0 0 3px rgba(30, 77, 120, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #215e3d, var(--whatsapp));
+      box-shadow: 0 8px 18px rgba(31, 90, 58, 0.24);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, var(--call), var(--accent-dark));
+      box-shadow: 0 8px 18px rgba(158, 42, 43, 0.24);
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top-bar">Pizzeria La Vera Bellezza - Caserta • Speciali Feste</div>
+
+      <header class="header">
+        <div class="logo-container">
+          <img
+            src="logo-vera-bellezza.jpg"
+            alt="La Vera Bellezza — ristorante-pizzeria"
+            class="logo-img"
+          />
+        </div>
+        <span class="festive-badge">Speciale Feste • Caserta</span>
+        <h1 class="page-title">Menù delle Feste</h1>
+      </header>
+
+      <div class="body">
+        <p class="intro">
+          Scopri le date in programma per le festività: seleziona la giornata per vedere il menù e prenota subito su WhatsApp o telefonicamente.
+        </p>
+
+        <div class="date-tabs" role="tablist" aria-label="Date dei menù festivi">
+          <button type="button" class="date-tab active" data-menu="8-dic">8 Dicembre</button>
+          <button type="button" class="date-tab" data-menu="26-dic">26 Dicembre</button>
+          <button type="button" class="date-tab" data-menu="27-dic">27 Dicembre</button>
+          <button type="button" class="date-tab" data-menu="3-gen">3 Gennaio</button>
+          <button type="button" class="date-tab" data-menu="6-gen">6 Gennaio</button>
+        </div>
+
+        <section class="menu-card" id="menuDisplay">
+          <div class="menu-top">
+            <div>
+              <div class="menu-date" id="menuDateLabel">8 Dicembre • Immacolata</div>
+              <h2 class="menu-heading" id="menuTitle">Menù di Pesce</h2>
+            </div>
+            <div class="price-tag" id="menuPrice">20 €<span>a persona</span></div>
+          </div>
+
+          <ul class="course-list" id="menuCourses">
+            <li class="course-item"><span class="course-dot"></span>Paccheri ai frutti di mare</li>
+            <li class="course-item"><span class="course-dot"></span>Frittura di pesce con patatine</li>
+            <li class="course-item"><span class="course-dot"></span>Calice di falanghina</li>
+            <li class="course-item"><span class="course-dot"></span>Sorbetto al limone</li>
+          </ul>
+
+          <div class="coperto-note" id="menuExtra">COPERTO INCLUSO</div>
+        </section>
+
+        <div class="booking-box">
+          <h3 class="booking-title">Prenota questo Menù</h3>
+          <form id="festiveBookingForm">
+            <div class="field">
+              <label for="nome">Nome e Cognome *</label>
+              <input type="text" id="nome" placeholder="Nome e Cognome *" required />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="persone">Persone al Tavolo *</label>
+                <select id="persone" required>
+                  <option value="2 persone" selected>2 persone</option>
+                  <option value="1 persona">1 persona</option>
+                  <option value="3 persone">3 persone</option>
+                  <option value="4 persone">4 persone</option>
+                  <option value="5 persone">5 persone</option>
+                  <option value="6 persone">6 persone</option>
+                  <option value="7+ persone (tavolata)">7+ persone (tavolata)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="orario">Fascia / Orario</label>
+                <select id="orario">
+                  <option value="Da concordare">Da concordare</option>
+                  <option value="Pranzo">Pranzo</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="Cena - 1° Turno (20:00)">Cena - 1° Turno (20:00)</option>
+                  <option value="Cena - 2° Turno (21:30)">Cena - 2° Turno (21:30)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="telefono">Tuo Cellulare *</label>
+              <input type="tel" id="telefono" placeholder="Tuo Cellulare *" required />
+            </div>
+
+            <div class="field">
+              <label for="note">Note o intolleranze (facoltativo)</label>
+              <textarea id="note" placeholder="Note, intolleranze, seggiolone..."></textarea>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="action-btn btn-whatsapp">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.515 2.266 2.27 3.507 5.289 3.507 8.494-.002 6.66-5.338 11.997-11.947 11.997-2.006-.001-3.978-.501-5.736-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.884-6.97C16.59 1.967 14.111.943 11.486.943c-5.434 0-9.858 4.37-9.862 9.799-.001 1.8.49 3.558 1.42 5.12l-.995 3.637 3.734-.944c1.517.809 3.061 1.218 4.864 1.218zM17.471 14.39c-.318-.158-1.884-.915-2.175-1.018-.291-.104-.503-.158-.714.158-.211.318-.82.1025-1.006 1.238-.184.21-.369.237-.687.079-.318-.158-1.341-.486-2.553-1.554-.943-.829-1.58-1.854-1.765-2.17-.185-.318-.02-.489.139-.647.143-.142.318-.369.477-.553.158-.185.212-.316.318-.528.106-.211.053-.395-.027-.553-.079-.158-.714-1.688-.978-2.32-.258-.61-.52-.527-.714-.537-.184-.01-.397-.012-.61-.012s-.555.079-.846.395c-.291.318-1.11 1.053-1.11 2.569s1.11 2.977 1.268 3.188c.158.211 2.183 3.28 5.291 4.597.74.314 1.317.5 1.768.64.743.232 1.417.199 1.95.121.594-.087 1.884-.75 2.15-1.474.265-.724.265-1.343.185-1.475-.079-.133-.292-.211-.609-.372z"/></svg>
+                PRENOTA SU WHATSAPP
+              </button>
+              <a href="tel:08231543535" class="action-btn btn-call">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.384 17.791l-3.72-3.438c-.51-.471-1.332-.471-1.843 0l-1.346 1.244c-.16.148-.372.223-.584.223s-.424-.075-.584-.223c-1.353-1.25-2.613-2.6-3.8-4.004-.15-.178-.225-.411-.225-.644s.075-.466.225-.644l1.346-1.244c.51-.471.51-1.233 0-1.704L7.228 3.916c-.51-.471-1.332-.471-1.843 0L3.526 5.617c-1.652 1.527-2.073 3.935-1.05 5.922 1.365 2.652 3.298 5.176 5.616 7.321 2.457 2.27 5.148 4.093 8.016 5.419 1.888.872 4.1.373 5.495-.916l1.781-1.646c.51-.47.51-1.232 0-1.703l.004-.225z"/></svg>
+                CHIAMA DIRETTAMENTE
+              </a>
+            </div>
+            <p class="footer-note">Conferma diretta tramite la pizzeria • La Vera Bellezza (Caserta)</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "393389743948";
+
+    const FESTIVE_MENUS = {
+      "8-dic": {
+        dateLabel: "8 Dicembre • Immacolata",
+        summaryDate: "8 Dicembre",
+        title: "Menù di Pesce",
+        priceMain: "20 €",
+        priceSub: "a persona",
+        courses: [
+          "Paccheri ai frutti di mare",
+          "Frittura di pesce con patatine",
+          "Calice di falanghina",
+          "Sorbetto al limone"
+        ],
+        extra: "COPERTO INCLUSO"
+      },
+      "26-dic": {
+        dateLabel: "26 Dicembre • Santo Stefano",
+        summaryDate: "26 Dicembre",
+        title: "Primi Piatti, Secondi e Contorni",
+        priceMain: "Menù",
+        priceSub: "dedicato",
+        courses: [
+          "Selezione di primi piatti delle feste",
+          "Secondi piatti della tradizione",
+          "Contorni di stagione",
+          "Dettagli e disponibilità da concordare con il locale"
+        ],
+        extra: "PRENOTAZIONE CONSIGLIATA"
+      },
+      "27-dic": {
+        dateLabel: "27 Dicembre • Formula Feste",
+        summaryDate: "27 Dicembre",
+        title: "Antipasto, Pizza e Bibita",
+        priceMain: "15 €",
+        priceSub: "a persona",
+        courses: [
+          "Antipasto",
+          "Pizza a scelta",
+          "Bibita"
+        ],
+        extra: "MENÙ DEDICATO DEL GIORNO"
+      },
+      "3-gen": {
+        dateLabel: "3 Gennaio • Formula Feste",
+        summaryDate: "3 Gennaio",
+        title: "Frittura, Pizza e Bibita",
+        priceMain: "15 €",
+        priceSub: "a persona",
+        courses: [
+          "Frittura",
+          "Pizza a scelta",
+          "Bibita"
+        ],
+        extra: "MENÙ DEDICATO DEL GIORNO"
+      },
+      "6-gen": {
+        dateLabel: "6 Gennaio • Epifania",
+        summaryDate: "6 Gennaio",
+        title: "Frittura, Pizza e Bibita",
+        priceMain: "15 €",
+        priceSub: "a persona",
+        courses: [
+          "Frittura",
+          "Pizza a scelta",
+          "Bibita"
+        ],
+        extra: "MENÙ DEDICATO DEL GIORNO"
+      }
+    };
+
+    let currentKey = "8-dic";
+
+    const tabs = document.querySelectorAll(".date-tab");
+    const menuDateLabel = document.getElementById("menuDateLabel");
+    const menuTitle = document.getElementById("menuTitle");
+    const menuPrice = document.getElementById("menuPrice");
+    const menuCourses = document.getElementById("menuCourses");
+    const menuExtra = document.getElementById("menuExtra");
+
+    function renderMenu(key) {
+      const data = FESTIVE_MENUS[key];
+      if (!data) return;
+      currentKey = key;
+
+      menuDateLabel.textContent = data.dateLabel;
+      menuTitle.textContent = data.title;
+      menuPrice.innerHTML = `${data.priceMain}<span>${data.priceSub}</span>`;
+      menuCourses.innerHTML = data.courses
+        .map(item => `<li class="course-item"><span class="course-dot"></span>${item}</li>`)
+        .join("");
+      menuExtra.textContent = data.extra;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderMenu(tab.dataset.menu);
+      });
+    });
+
+    document.getElementById("festiveBookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const selectedMenu = FESTIVE_MENUS[currentKey];
+      const nome = document.getElementById("nome").value.trim();
+      const persone = document.getElementById("persone").value;
+      const orario = document.getElementById("orario").value;
+      const telefono = document.getElementById("telefono").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      let msg = `Buongiorno pizzeria *La Vera Bellezza*, vorrei prenotare per il menù delle feste:\n\n`;
+      msg += `• *Data:* ${selectedMenu.summaryDate}\n`;
+      msg += `• *Menù:* ${selectedMenu.title}\n`;
+      msg += `• *Nome:* ${nome}\n`;
+      msg += `• *Persone:* ${persone}\n`;
+      msg += `• *Orario / Fascia:* ${orario}\n`;
+      msg += `• *Telefono:* ${telefono}\n`;
+      if (note) {
+        msg += `• *Note:* ${note}\n`;
+      }
+      msg += `\nResto in attesa di conferma, grazie!`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
