@@ -6,11 +6,10 @@
   <title>Menù delle Feste — Pizzeria La Vera Bellezza | Caserta</title>
   <style>
     :root {
-      --bg-top: #dcebf7;
-      --bg-mid: #edf5fc;
-      --bg-bot: #f6f0e6;
+      --bg-top: #f5efe6;
+      --bg-mid: #efe6d8;
+      --bg-bot: #e6dac8;
       --surface: #fffdf9;
-      --ice-tint: #f0f7fd;
       --ink: #241b17;
       --muted: #65574f;
       --accent: #8c231c;
@@ -18,7 +17,7 @@
       --winter-blue: #1e4d78;
       --winter-deep: #143656;
       --gold: #c29248;
-      --border: #dfeaf3;
+      --border: #e6d8c5;
       --whatsapp: #1f5a3a;
       --call: #9e2a2b;
     }
@@ -30,8 +29,8 @@
       padding: 20px 14px 54px;
       font-family: Georgia, "Times New Roman", serif;
       background:
-        radial-gradient(circle at top center, rgba(255, 255, 255, 0.85), transparent 55%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 42%, var(--bg-bot) 100%);
+        radial-gradient(circle at top center, rgba(255, 253, 249, 0.9), transparent 58%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
       color: var(--ink);
       min-height: 100vh;
     }
@@ -43,15 +42,15 @@
 
     .card {
       background: var(--surface);
-      border: 1.5px solid #cfe0ee;
+      border: 1.5px solid #e2d3be;
       border-radius: 26px;
-      box-shadow: 0 18px 42px rgba(20, 54, 86, 0.12);
+      box-shadow: 0 18px 42px rgba(42, 27, 19, 0.11);
       overflow: hidden;
     }
 
     .top-bar {
-      background: linear-gradient(90deg, var(--winter-deep), var(--winter-blue));
-      color: #f4f9fd;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+      color: #fff7ec;
       text-align: center;
       padding: 10px 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -62,14 +61,15 @@
 
     .header {
       text-align: center;
-      padding: 20px 20px 18px;
-      background: linear-gradient(180deg, #f3f9fe 0%, #fffdf9 100%);
+      padding: 22px 20px 18px;
+      background: #fffdf9;
       border-bottom: 2px solid var(--border);
     }
 
     .logo-container {
-      max-width: 225px;
-      margin: 0 auto 6px;
+      max-width: 235px;
+      margin: 0 auto 8px;
+      background: #fffdf9;
       overflow: hidden;
     }
 
@@ -78,9 +78,9 @@
       height: auto;
       display: block;
       mix-blend-mode: multiply;
-      filter: contrast(1.22) brightness(1.03);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
-      mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
+      filter: contrast(1.35) brightness(1.12);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 54%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0) 94%);
+      mask-image: radial-gradient(ellipse at center, #000 54%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0) 94%);
     }
 
     .festive-badge {
@@ -88,9 +88,9 @@
       margin-top: 4px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: #e6f1fa;
-      border: 1px solid #bcd5ea;
-      color: var(--winter-deep);
+      background: #fbf3e6;
+      border: 1px solid #e3cfaf;
+      color: var(--accent-dark);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 11px;
       font-weight: 800;
@@ -101,7 +101,7 @@
     .page-title {
       margin: 10px 0 4px;
       font-size: 25px;
-      color: var(--winter-deep);
+      color: var(--accent-dark);
       line-height: 1.15;
     }
 
@@ -131,9 +131,9 @@
       flex: 0 0 auto;
       padding: 9px 13px;
       border-radius: 999px;
-      border: 1.5px solid #b9d2e8;
-      background: #f4f9fe;
-      color: var(--winter-deep);
+      border: 1.5px solid #decbb2;
+      background: #faf5ed;
+      color: var(--accent-dark);
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -142,15 +142,15 @@
     }
 
     .date-tab.active {
-      background: var(--winter-blue);
+      background: var(--accent);
       color: #ffffff;
-      border-color: var(--winter-blue);
-      box-shadow: 0 6px 14px rgba(30, 77, 120, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 6px 14px rgba(140, 35, 28, 0.22);
     }
 
     .menu-card {
-      background: linear-gradient(180deg, #f7fbff 0%, #fffdf9 100%);
-      border: 1.5px solid #c9ddec;
+      background: #fffaf2;
+      border: 1.5px solid #e5d6c1;
       border-radius: 20px;
       padding: 18px 16px;
       margin-bottom: 16px;
@@ -161,7 +161,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px dashed #c8d8e6;
+      border-bottom: 1px dashed #decbb2;
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
@@ -171,7 +171,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.9px;
-      color: var(--winter-blue);
+      color: var(--accent);
       margin-bottom: 3px;
     }
 
@@ -218,7 +218,7 @@
       gap: 10px;
       padding: 10px 12px;
       background: #ffffff;
-      border: 1px solid #e3edf5;
+      border: 1px solid #ede0ce;
       border-radius: 13px;
       font-size: 14px;
       font-weight: 600;
@@ -229,7 +229,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--winter-blue);
+      background: var(--accent);
       flex: 0 0 auto;
     }
 
@@ -237,8 +237,8 @@
       margin-top: 12px;
       padding: 8px 12px;
       border-radius: 10px;
-      background: #eaf3fb;
-      color: var(--winter-deep);
+      background: #f5ead8;
+      color: var(--accent-dark);
       font-size: 12px;
       font-weight: 700;
       text-align: center;
@@ -291,8 +291,8 @@
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--winter-blue);
-      box-shadow: 0 0 0 3px rgba(30, 77, 120, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(140, 35, 28, 0.14);
     }
 
     textarea {
