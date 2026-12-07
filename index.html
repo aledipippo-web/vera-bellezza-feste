@@ -341,6 +341,21 @@
       box-shadow: 0 8px 18px rgba(158, 42, 43, 0.24);
     }
 
+    .info-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: #fbf3e6;
+      border: 1px solid #e3cfaf;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .info-box strong {
+      color: var(--accent-dark);
+    }
+
     .footer-note {
       margin-top: 12px;
       text-align: center;
@@ -421,16 +436,22 @@
               </div>
 
               <div class="field">
-                <label for="orario">Fascia / Orario</label>
+                <label for="orario">Orario</label>
                 <select id="orario">
-                  <option value="Da concordare">Da concordare</option>
-                  <option value="Pranzo">Pranzo</option>
+                  <option value="12:00">12:00</option>
                   <option value="12:30">12:30</option>
                   <option value="13:00">13:00</option>
                   <option value="13:30">13:30</option>
                   <option value="14:00">14:00</option>
-                  <option value="Cena - 1° Turno (20:00)">Cena - 1° Turno (20:00)</option>
-                  <option value="Cena - 2° Turno (21:30)">Cena - 2° Turno (21:30)</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00" selected>20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                  <option value="22:00">22:00</option>
+                  <option value="22:30">22:30</option>
+                  <option value="23:00">23:00</option>
                 </select>
               </div>
             </div>
@@ -455,6 +476,11 @@
                 CHIAMA DIRETTAMENTE
               </a>
             </div>
+
+            <div class="info-box">
+              <strong>Info utile:</strong> la prenotazione è valida dopo la conferma da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
+            </div>
+
             <p class="footer-note">Conferma diretta tramite la pizzeria • La Vera Bellezza (Caserta)</p>
           </form>
         </div>
@@ -580,7 +606,7 @@
       msg += `• *Menù:* ${selectedMenu.title}\n`;
       msg += `• *Nome:* ${nome}\n`;
       msg += `• *Persone:* ${persone}\n`;
-      msg += `• *Orario / Fascia:* ${orario}\n`;
+      msg += `• *Orario:* ${orario}\n`;
       msg += `• *Telefono:* ${telefono}\n`;
       if (note) {
         msg += `• *Note:* ${note}\n`;
