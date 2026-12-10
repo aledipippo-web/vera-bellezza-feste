@@ -3,621 +3,1132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menù delle Feste — Pizzeria La Vera Bellezza | Caserta</title>
+  <title>La Vera Bellezza — Caserta | Asporto, Domicilio e Prenotazioni</title>
   <style>
     :root {
-      --bg-top: #f5efe6;
-      --bg-mid: #efe6d8;
-      --bg-bot: #e6dac8;
-      --surface: #fffdf9;
-      --ink: #241b17;
-      --muted: #65574f;
-      --accent: #8c231c;
-      --accent-dark: #5e1510;
-      --winter-blue: #1e4d78;
-      --winter-deep: #143656;
-      --gold: #c29248;
-      --border: #e6d8c5;
-      --whatsapp: #1f5a3a;
-      --call: #9e2a2b;
+      --azzurro: #0088d1;
+      --azzurro-chiaro: #29a8eb;
+      --blu-scuro: #005587;
+      --blu-notte: #00395c;
+      --ghiaccio: #eff8fe;
+      --giallo: #ffd400;
+      --bianco: #ffffff;
+      --testo: #13222e;
+      --muto: #4e6476;
+      --bordo: #cde6f7;
+      --verde: #1b6e3b;
+      --rosso: #b8292f;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      padding: 20px 14px 54px;
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at top center, rgba(255, 253, 249, 0.9), transparent 58%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
-      color: var(--ink);
+      padding: 0 0 110px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
+      color: var(--testo);
       min-height: 100vh;
+      font-size: 15px;
     }
 
-    .wrap {
-      max-width: 540px;
+    .scacchiera {
+      height: 18px;
+      width: 100%;
+      background-color: var(--bianco);
+      background-image:
+        linear-gradient(45deg, var(--azzurro) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--azzurro) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--azzurro) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--azzurro) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    .container {
+      max-width: 760px;
       margin: 0 auto;
+      padding: 18px 14px 40px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1.5px solid #e2d3be;
-      border-radius: 26px;
-      box-shadow: 0 18px 42px rgba(42, 27, 19, 0.11);
-      overflow: hidden;
-    }
-
-    .top-bar {
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
-      color: #fff7ec;
+    .top-header {
       text-align: center;
-      padding: 10px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      color: var(--bianco);
+      padding: 8px 10px 18px;
     }
 
-    .header {
-      text-align: center;
-      padding: 22px 20px 18px;
-      background: #fffdf9;
-      border-bottom: 2px solid var(--border);
+    .logo-box {
+      max-width: 220px;
+      margin: 0 auto 10px;
+      background: transparent;
     }
 
-    .logo-container {
-      max-width: 235px;
-      margin: 0 auto 8px;
-      background: #fffdf9;
-      overflow: hidden;
-    }
-
-    .logo-img {
+    .logo-box img {
       width: 100%;
       height: auto;
       display: block;
-      mix-blend-mode: multiply;
-      filter: contrast(1.35) brightness(1.12);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 54%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0) 94%);
-      mask-image: radial-gradient(ellipse at center, #000 54%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0) 94%);
+      filter: grayscale(1) contrast(1.8) brightness(1.15) invert(1);
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, rgba(0, 0, 0, 0) 95%);
+      mask-image: radial-gradient(ellipse at center, #000 58%, rgba(0, 0, 0, 0) 95%);
     }
 
-    .festive-badge {
+    .badge-citta {
       display: inline-block;
-      margin-top: 4px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #fbf3e6;
-      border: 1px solid #e3cfaf;
-      color: var(--accent-dark);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
+      background: var(--giallo);
+      color: var(--blu-notte);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-    }
-
-    .page-title {
-      margin: 10px 0 4px;
-      font-size: 25px;
-      color: var(--accent-dark);
-      line-height: 1.15;
-    }
-
-    .body {
-      padding: 20px 18px 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    .intro {
-      margin: 0 0 18px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .date-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: thin;
-    }
-
-    .date-tab {
-      flex: 0 0 auto;
-      padding: 9px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
-      border: 1.5px solid #decbb2;
-      background: #faf5ed;
-      color: var(--accent-dark);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      margin-bottom: 8px;
     }
 
-    .date-tab.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 6px 14px rgba(140, 35, 28, 0.22);
-    }
-
-    .menu-card {
-      background: #fffaf2;
-      border: 1.5px solid #e5d6c1;
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
-    }
-
-    .menu-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px dashed #decbb2;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .menu-date {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--accent);
-      margin-bottom: 3px;
-    }
-
-    .menu-heading {
+    h1 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
-      color: var(--ink);
-      line-height: 1.2;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 8px rgba(0, 35, 65, 0.25);
     }
 
-    .price-tag {
-      flex: 0 0 auto;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 7px 12px;
-      border-radius: 12px;
-      text-align: center;
-      line-height: 1.15;
-      box-shadow: 0 6px 14px rgba(140, 35, 28, 0.2);
-    }
-
-    .price-tag span {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    .course-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 9px;
-    }
-
-    .course-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: #ffffff;
-      border: 1px solid #ede0ce;
-      border-radius: 13px;
+    .subtitle {
+      margin: 6px 0 0;
       font-size: 14px;
       font-weight: 600;
-      color: var(--ink);
+      opacity: 0.96;
     }
 
-    .course-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex: 0 0 auto;
+    .top-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
-    .coperto-note {
-      margin-top: 12px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #f5ead8;
-      color: var(--accent-dark);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-
-    .booking-box {
-      background: #faf6ef;
-      border: 1.5px solid #e5d8c5;
-      border-radius: 20px;
-      padding: 16px;
-    }
-
-    .booking-title {
-      margin: 0 0 12px;
-      font-size: 15px;
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--bianco);
+      font-size: 13px;
       font-weight: 800;
-      color: var(--accent-dark);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--bianco);
+      border-radius: 22px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 14px 32px rgba(0, 35, 65, 0.24);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blu-scuro);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-btn {
+      border: 2px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
       text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--giallo);
+      border-color: var(--blu-notte);
+      color: var(--blu-notte);
+    }
+
+    .context-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 15px;
+      background: var(--ghiaccio);
+      border: 1.5px solid var(--bordo);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field {
       margin-bottom: 12px;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .field:last-child {
+      margin-bottom: 0;
     }
 
-    label {
+    .field label {
       display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blu-notte);
       margin-bottom: 5px;
     }
 
-    input, select, textarea {
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 12px;
-      border: 1.5px solid #dfd3c3;
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 14px;
+      border: 2px solid var(--bordo);
+      background: var(--bianco);
+      font-size: 15px;
       font-family: inherit;
+      color: var(--testo);
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(140, 35, 28, 0.14);
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--azzurro);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 64px;
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
     }
 
-    .btn-group {
+    @media (max-width: 540px) {
+      .pay-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pay-option {
+      border: 2px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .pay-option.active {
+      background: #fff9db;
+      border-color: var(--blu-notte);
+    }
+
+    .pay-option-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--blu-notte);
+    }
+
+    .pay-option-sub {
+      font-size: 12px;
+      color: var(--muto);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .sumup-note {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--ghiaccio);
+      border: 1.5px solid var(--bordo);
+      font-size: 13px;
+      color: var(--blu-notte);
+      line-height: 1.4;
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--blu-scuro);
+      color: var(--bianco);
+      border-color: var(--blu-scuro);
+    }
+
+    .menu-group-title {
+      margin: 18px 0 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--ghiaccio);
+      border-left: 4px solid var(--azzurro);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--blu-notte);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #e6f2fa;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--blu-notte);
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--muto);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .item-price {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--blu-scuro);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .add-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: var(--azzurro);
+      color: var(--bianco);
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .allergeni-box {
+      margin-top: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--ghiaccio);
+      border: 1.5px solid var(--bordo);
+    }
+
+    .allergeni-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px 14px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--testo);
+    }
+
+    @media (max-width: 500px) {
+      .allergeni-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e6f2fa;
+      font-size: 14px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blu-scuro);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--bordo);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--blu-notte);
+    }
+
+    .btn-row {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .action-btn {
+    .btn-primary {
       width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 14px 18px;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
+      color: var(--bianco);
+      font-size: 14.5px;
+      font-weight: 900;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
+      box-shadow: 0 8px 20px rgba(0, 57, 92, 0.25);
+    }
+
+    .btn-sumup {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 2px solid var(--blu-notte);
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: var(--giallo);
+      color: var(--blu-notte);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 10px;
+      cursor: pointer;
     }
 
-    .action-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #215e3d, var(--whatsapp));
-      box-shadow: 0 8px 18px rgba(31, 90, 58, 0.24);
-    }
-
-    .btn-call {
-      background: linear-gradient(135deg, var(--call), var(--accent-dark));
-      box-shadow: 0 8px 18px rgba(158, 42, 43, 0.24);
-    }
-
-    .info-box {
+    .feedback-msg {
+      display: none;
       margin-top: 14px;
-      padding: 11px 13px;
-      border-radius: 13px;
-      background: #fbf3e6;
-      border: 1px solid #e3cfaf;
-      color: var(--muted);
-      font-size: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: #e9f8ef;
+      border: 1.5px solid var(--verde);
+      color: var(--blu-notte);
+      font-size: 14px;
+      font-weight: 700;
       line-height: 1.45;
     }
 
-    .info-box strong {
-      color: var(--accent-dark);
+    .feedback-msg.show {
+      display: block;
     }
 
-    .footer-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
+    .order-code-pill {
+      display: inline-block;
+      background: var(--blu-notte);
+      color: var(--giallo);
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sticky-order-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--blu-notte);
+      color: var(--bianco);
+      border-top: 2px solid var(--giallo);
+      box-shadow: 0 -8px 24px rgba(0, 25, 48, 0.35);
+      padding: 10px 14px;
+    }
+
+    .sticky-order-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-order-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sticky-order-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--giallo);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .sticky-order-total {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--bianco);
+    }
+
+    .sticky-order-btn {
+      border: 2px solid var(--blu-notte);
+      background: var(--giallo);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="top-bar">Pizzeria La Vera Bellezza - Caserta • Speciali Feste</div>
+  <div class="scacchiera"></div>
 
-      <header class="header">
-        <div class="logo-container">
-          <img
-            src="logo-vera-bellezza.jpg"
-            alt="La Vera Bellezza — ristorante-pizzeria"
-            class="logo-img"
-          />
+  <div class="container">
+    <header class="top-header">
+      <div class="logo-box">
+        <img
+          src="logo-vera-bellezza.jpg"
+          alt="La Vera Bellezza — Caserta"
+          onerror="this.parentElement.style.display='none'"
+        />
+      </div>
+      <span class="badge-citta">Caserta • La Vera Bellezza</span>
+      <h1>Ordini e Prenotazioni</h1>
+      <p class="subtitle">Asporto • Domicilio • Prenota un Tavolo</p>
+      <div class="top-nav">
+        <a class="nav-pill" href="cucina.html">Gestione Locale</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">1. Cosa vuoi fare?</h2>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn active" data-mode="Asporto">Asporto</button>
+        <button type="button" class="mode-btn" data-mode="Domicilio">Domicilio</button>
+        <button type="button" class="mode-btn" data-mode="Prenotazione">Prenota un Tavolo</button>
+      </div>
+
+      <div class="context-box" id="contextFields"></div>
+    </section>
+
+    <section class="card" id="menuSection">
+      <h2 class="section-title">2. Menù (<span id="menuModeTitle">Asporto</span>)</h2>
+      <div class="cat-bar" id="categoryBar"></div>
+      <div id="menuContainer"></div>
+    </section>
+
+    <section class="card" id="cartSection">
+      <h2 class="section-title">3. Riepilogo Ordine e Pagamento (<span id="modeBadgeLabel">Asporto</span>)</h2>
+      <div id="cartItems">
+        <p style="font-size:14px;color:var(--muto);margin:0;">Nessun articolo selezionato.</p>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>Metodo di Pagamento</label>
+        <div class="pay-grid" id="paymentMethodGrid">
+          <button type="button" class="pay-option active" data-pay="SumUp">
+            <div class="pay-option-title">SumUp (Carta / Link online)</div>
+            <div class="pay-option-sub">Paga subito online tramite link SumUp dopo l'invio</div>
+          </button>
+          <button type="button" class="pay-option" data-pay="Contanti / POS alla consegna o al ritiro">
+            <div class="pay-option-title">Alla consegna / al ritiro</div>
+            <div class="pay-option-sub">Contanti o POS direttamente al ritiro o al rider</div>
+          </button>
         </div>
-        <span class="festive-badge">Speciale Feste • Caserta</span>
-        <h1 class="page-title">Menù delle Feste</h1>
-      </header>
-
-      <div class="body">
-        <p class="intro">
-          Scopri le date in programma per le festività: seleziona la giornata per vedere il menù e prenota subito su WhatsApp o telefonicamente.
-        </p>
-
-        <div class="date-tabs" role="tablist" aria-label="Date dei menù festivi">
-          <button type="button" class="date-tab active" data-menu="8-dic">8 Dicembre</button>
-          <button type="button" class="date-tab" data-menu="26-dic">26 Dicembre</button>
-          <button type="button" class="date-tab" data-menu="27-dic">27 Dicembre</button>
-          <button type="button" class="date-tab" data-menu="3-gen">3 Gennaio</button>
-          <button type="button" class="date-tab" data-menu="6-gen">6 Gennaio</button>
-        </div>
-
-        <section class="menu-card" id="menuDisplay">
-          <div class="menu-top">
-            <div>
-              <div class="menu-date" id="menuDateLabel">8 Dicembre • Immacolata</div>
-              <h2 class="menu-heading" id="menuTitle">Menù di Pesce</h2>
-            </div>
-            <div class="price-tag" id="menuPrice">20 €<span>a persona</span></div>
-          </div>
-
-          <ul class="course-list" id="menuCourses">
-            <li class="course-item"><span class="course-dot"></span>Paccheri ai frutti di mare</li>
-            <li class="course-item"><span class="course-dot"></span>Frittura di pesce con patatine</li>
-            <li class="course-item"><span class="course-dot"></span>Calice di falanghina</li>
-            <li class="course-item"><span class="course-dot"></span>Sorbetto al limone</li>
-          </ul>
-
-          <div class="coperto-note" id="menuExtra">COPERTO INCLUSO</div>
-        </section>
-
-        <div class="booking-box">
-          <h3 class="booking-title">Prenota questo Menù</h3>
-          <form id="festiveBookingForm">
-            <div class="field">
-              <label for="nome">Nome e Cognome *</label>
-              <input type="text" id="nome" placeholder="Nome e Cognome *" required />
-            </div>
-
-            <div class="row-2">
-              <div class="field">
-                <label for="persone">Persone al Tavolo *</label>
-                <select id="persone" required>
-                  <option value="2 persone" selected>2 persone</option>
-                  <option value="1 persona">1 persona</option>
-                  <option value="3 persone">3 persone</option>
-                  <option value="4 persone">4 persone</option>
-                  <option value="5 persone">5 persone</option>
-                  <option value="6 persone">6 persone</option>
-                  <option value="7+ persone (tavolata)">7+ persone (tavolata)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="orario">Orario</label>
-                <select id="orario">
-                  <option value="12:00" selected>12:00</option>
-                  <option value="12:30">12:30</option>
-                  <option value="13:00">13:00</option>
-                  <option value="13:30">13:30</option>
-                  <option value="14:00">14:00</option>
-                  <option value="19:00">19:00</option>
-                  <option value="19:30">19:30</option>
-                  <option value="20:00">20:00</option>
-                  <option value="20:30">20:30</option>
-                  <option value="21:00">21:00</option>
-                  <option value="21:30">21:30</option>
-                  <option value="22:00">22:00</option>
-                  <option value="22:30">22:30</option>
-                  <option value="23:00">23:00</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="telefono">Tuo Cellulare *</label>
-              <input type="tel" id="telefono" placeholder="Tuo Cellulare *" required />
-            </div>
-
-            <div class="field">
-              <label for="note">Note o intolleranze (facoltativo)</label>
-              <textarea id="note" placeholder="Note, intolleranze, seggiolone..."></textarea>
-            </div>
-
-            <div class="btn-group">
-              <button type="submit" class="action-btn btn-whatsapp">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.515 2.266 2.27 3.507 5.289 3.507 8.494-.002 6.66-5.338 11.997-11.947 11.997-2.006-.001-3.978-.501-5.736-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.884-6.97C16.59 1.967 14.111.943 11.486.943c-5.434 0-9.858 4.37-9.862 9.799-.001 1.8.49 3.558 1.42 5.12l-.995 3.637 3.734-.944c1.517.809 3.061 1.218 4.864 1.218zM17.471 14.39c-.318-.158-1.884-.915-2.175-1.018-.291-.104-.503-.158-.714.158-.211.318-.82.1025-1.006 1.238-.184.21-.369.237-.687.079-.318-.158-1.341-.486-2.553-1.554-.943-.829-1.58-1.854-1.765-2.17-.185-.318-.02-.489.139-.647.143-.142.318-.369.477-.553.158-.185.212-.316.318-.528.106-.211.053-.395-.027-.553-.079-.158-.714-1.688-.978-2.32-.258-.61-.52-.527-.714-.537-.184-.01-.397-.012-.61-.012s-.555.079-.846.395c-.291.318-1.11 1.053-1.11 2.569s1.11 2.977 1.268 3.188c.158.211 2.183 3.28 5.291 4.597.74.314 1.317.5 1.768.64.743.232 1.417.199 1.95.121.594-.087 1.884-.75 2.15-1.474.265-.724.265-1.343.185-1.475-.079-.133-.292-.211-.609-.372z"/></svg>
-                PRENOTA SU WHATSAPP
-              </button>
-              <a id="callLink" href="tel:+393389743948" class="action-btn btn-call">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.384 17.791l-3.72-3.438c-.51-.471-1.332-.471-1.843 0l-1.346 1.244c-.16.148-.372.223-.584.223s-.424-.075-.584-.223c-1.353-1.25-2.613-2.6-3.8-4.004-.15-.178-.225-.411-.225-.644s.075-.466.225-.644l1.346-1.244c.51-.471.51-1.233 0-1.704L7.228 3.916c-.51-.471-1.332-.471-1.843 0L3.526 5.617c-1.652 1.527-2.073 3.935-1.05 5.922 1.365 2.652 3.298 5.176 5.616 7.321 2.457 2.27 5.148 4.093 8.016 5.419 1.888.872 4.1.373 5.495-.916l1.781-1.646c.51-.47.51-1.232 0-1.703l.004-.225z"/></svg>
-                CHIAMA DIRETTAMENTE
-              </a>
-            </div>
-
-            <div class="info-box">
-              <strong>Info utile:</strong> la prenotazione è valida dopo la conferma da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
-            </div>
-
-            <p class="footer-note">Conferma diretta tramite la pizzeria • La Vera Bellezza (Caserta)</p>
-          </form>
+        <div class="sumup-note" id="sumupInfoNote">
+          Scegliendo <strong>SumUp</strong>, appena invii l'ordine ricevi il <strong>Codice Ordine</strong> e il pulsante diretto per completare il pagamento con carta. In cassa lo verifichiamo tramite nome e codice.
         </div>
       </div>
+
+      <div class="field" style="margin-top:12px;">
+        <label for="orderNotes">Note cucina / consegna</label>
+        <input type="text" id="orderNotes" placeholder="Es. ben cotta, senza cipolla, citofono..." />
+      </div>
+
+      <div class="total-line">
+        <span>Totale</span>
+        <span id="cartTotal">€ 0,00</span>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine</button>
+      </div>
+
+      <div class="feedback-msg" id="feedbackBox"></div>
+    </section>
+  </div>
+
+  <div class="sticky-order-bar" id="stickyOrderBar">
+    <div class="sticky-order-inner">
+      <div class="sticky-order-info">
+        <span class="sticky-order-count" id="stickyOrderCount">0 articoli nell'ordine</span>
+        <span class="sticky-order-total" id="stickyOrderTotal">€ 0,00</span>
+      </div>
+      <button type="button" class="sticky-order-btn" id="jumpToCartBtn">Vai all'ordine</button>
     </div>
   </div>
 
   <script>
-    const PHONE_NUMBER = "3389743948";
-    const WHATSAPP_NUMBER = `39${PHONE_NUMBER}`;
-    document.getElementById("callLink").href = `tel:+39${PHONE_NUMBER}`;
+    // INSERISCI QUI IL LINK DI PAGAMENTO SUMUP DELLA PIZZERIA (es. "https://pay.sumup.com/b2c/...")
+    const SUMUP_LINK = "https://pay.sumup.com/";
 
-    const FESTIVE_MENUS = {
-      "8-dic": {
-        dateLabel: "8 Dicembre • Immacolata",
-        summaryDate: "8 Dicembre",
-        title: "Menù di Pesce",
-        priceMain: "20 €",
-        priceSub: "a persona",
-        courses: [
-          "Paccheri ai frutti di mare",
-          "Frittura di pesce con patatine",
-          "Calice di falanghina",
-          "Sorbetto al limone"
-        ],
-        extra: "COPERTO INCLUSO"
+    const CHANNEL_NAME = "lvb_caserta_channel";
+    const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
+    const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    const ALLERGENI_LISTA = [
+      "Glutine",
+      "Crostacei",
+      "Uova",
+      "Pesce",
+      "Arachidi",
+      "Soia",
+      "Latte e derivati",
+      "Frutta a guscio",
+      "Sedano",
+      "Senape",
+      "Semi di sesamo",
+      "Anidride solforosa e solfiti",
+      "Lupini",
+      "Molluschi",
+      "Mais",
+      "Funghi"
+    ];
+
+    const MENU_ASPORTO_DOMICILIO = [
+      {
+        category: "Gli Sfizi",
+        items: [
+          { name: "Cuoppo di Terra (12 pz)", desc: "frittura mista di terra", price: 4.50 },
+          { name: "Crocchè", desc: "crocchetta di patate", price: 1.50 },
+          { name: "Mozzarella in Carrozza", desc: "mozzarella in carrozza", price: 2.00 },
+          { name: "Frittatina di Pasta", desc: "frittatina di pasta", price: 2.00 },
+          { name: "Patatine Fritte", desc: "porzione intera", price: 3.50 },
+          { name: "Patatine Fritte (1/2 porzione)", desc: "mezza porzione", price: 2.00 },
+          { name: "Patate Monty", desc: "con provola di Agerola e würstel", price: 5.00 },
+          { name: "Patate Dippers", desc: "patatine dippers", price: 5.00 },
+          { name: "Patate Dippers con Polpettine", desc: "polpettine di scottona e fonduta di formaggio", price: 8.00 }
+        ]
       },
-      "26-dic": {
-        dateLabel: "26 Dicembre • Santo Stefano",
-        summaryDate: "26 Dicembre",
-        title: "Primi Piatti, Secondi e Contorni",
-        priceMain: "Menù",
-        priceSub: "dedicato",
-        courses: [
-          "Selezione di primi piatti delle feste",
-          "Secondi piatti della tradizione",
-          "Contorni di stagione",
-          "Dettagli e disponibilità da concordare con il locale"
-        ],
-        extra: "PRENOTAZIONE CONSIGLIATA"
+      {
+        category: "Le Classiche",
+        items: [
+          { name: "Marinara", desc: "pomodoro San Marzano, aglio e origano", price: 4.00 },
+          { name: "Margherita", desc: "pomodoro San Marzano e fior di latte di Agerola", price: 5.00 },
+          { name: "Napoli", desc: "pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 5.50 },
+          { name: "Diavola", desc: "pomodoro San Marzano, fior di latte di Agerola e salame piccante", price: 6.50 },
+          { name: "Parmigiana", desc: "pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e scaglie di Parmigiano Reggiano", price: 6.50 },
+          { name: "Siciliana", desc: "pomodoro San Marzano, fior di latte di Agerola e melanzane a funghetto", price: 6.50 },
+          { name: "Tedesca", desc: "fior di latte di Agerola, würstel e patatine", price: 6.50 },
+          { name: "Verace", desc: "pomodoro San Marzano, mozzarella di bufala DOP e olio evo", price: 7.00 },
+          { name: "La Saporita", desc: "fior di latte di Agerola, gorgonzola, scamorza ed Emmenthal", price: 7.00 },
+          { name: "Mimosa", desc: "fior di latte di Agerola, panna, prosciutto cotto e mais", price: 7.00 },
+          { name: "Panzarotto", desc: "fior di latte di Agerola, crocchè di patate, panna e prosciutto cotto", price: 7.00 },
+          { name: "Pizza Chef", desc: "fior di latte di Agerola, panna, prosciutto cotto e funghi champignon", price: 7.00 },
+          { name: "Campagnola", desc: "pomodorini, provola di Agerola e verdure di stagione", price: 7.50 },
+          { name: "Cafona", desc: "crema di pistacchio, mortadella e provola di Agerola", price: 8.50 },
+          { name: "O' Vulio", desc: "metà ripieno di ricotta, fior di latte di Agerola, salame e pepe. Metà Margherita", price: 7.50 },
+          { name: "Capricciosa", desc: "pomodoro San Marzano, fior di latte di Agerola, carciofini, funghi champignon, cotto e olive nere", price: 7.50 },
+          { name: "Sfiziosa", desc: "fior di latte di Agerola, gorgonzola, crema di noci e speck", price: 8.00 },
+          { name: "Carrettiera", desc: "provola di Agerola, friarielli a km0 e salsiccia", price: 8.00 },
+          { name: "Gustosa", desc: "fior di latte di Agerola, crema di noci e prosciutto crudo di Parma", price: 8.00 },
+          { name: "Zingara", desc: "pomodorini, fior di latte di Agerola, prosciutto crudo di Parma, rucola e scaglie", price: 8.00 },
+          { name: "Valtellina", desc: "fior di latte di Agerola, bresaola, rucola e scaglie", price: 8.50 },
+          { name: "Popolana", desc: "provola di Agerola, ragù napoletano, polpettine di carne scottona e ricotta di bufala", price: 8.50 }
+        ]
       },
-      "27-dic": {
-        dateLabel: "27 Dicembre • Formula Feste",
-        summaryDate: "27 Dicembre",
-        title: "Antipasto, Pizza e Bibita",
-        priceMain: "15 €",
-        priceSub: "a persona",
-        courses: [
-          "Antipasto",
-          "Pizza a scelta",
-          "Bibita"
-        ],
-        extra: "MENÙ DEDICATO DEL GIORNO"
+      {
+        category: "Pizze d'Autore",
+        items: [
+          { name: "Partenope DOP", desc: "pomodorini gialli a pacchetelle, pomodorini rossi del Piennolo, mozzarella di bufala DOP e olio evo", price: 8.50 },
+          { name: "Don Mimì", desc: "pomodorini gialli a pacchetelle, provola di Agerola, spianata piccante e olio evo", price: 8.50 },
+          { name: "Lucariello", desc: "pesto di basilico, pomodorini rossi del Piennolo, pomodorini gialli a pacchetelle, fior di latte di Agerola e olio evo", price: 8.50 },
+          { name: "Cilentana", desc: "fior di latte di Agerola, salamino piccante di maialino nero casertano, pomodori secchi del Cilento e scaglie di caciotta", price: 9.00 },
+          { name: "Zuccotto", desc: "vellutata di zucca, provola di Agerola, pancetta e scaglie di Parmigiano Reggiano", price: 8.50 },
+          { name: "Casertana", desc: "crema di pecorino, fior di latte di Agerola, funghi porcini e salsiccia di maialino nero", price: 9.00 },
+          { name: "Leopoldo", desc: "fior di latte di Agerola, datterini gialli, pancetta cafona e tarallo di \"Leopoldo\" sbriciolato", price: 9.00 },
+          { name: "Cocozza", desc: "fior di latte di Agerola, vellutata di zucca, funghi porcini e salsiccia di maialino casertano", price: 9.00 },
+          { name: "A' Nonn", desc: "fior di latte di Agerola, sugo e carne alla genovese e formaggio grattugiato", price: 9.00 }
+        ]
       },
-      "3-gen": {
-        dateLabel: "3 Gennaio • Formula Feste",
-        summaryDate: "3 Gennaio",
-        title: "Frittura, Pizza e Bibita",
-        priceMain: "15 €",
-        priceSub: "a persona",
-        courses: [
-          "Frittura",
-          "Pizza a scelta",
-          "Bibita"
-        ],
-        extra: "MENÙ DEDICATO DEL GIORNO"
+      {
+        category: "I Ripieni",
+        items: [
+          { name: "Ripieno", desc: "pomodoro San Marzano, fior di latte di Agerola, ricotta, salame e pepe", price: 7.50 },
+          { name: "Pizza Fritta", desc: "calzone fritto con provola di Agerola, ricotta, cicoli e pepe", price: 7.50 },
+          { name: "Contadina", desc: "ripieno di scarola, provola di Agerola e olive nere", price: 7.50 },
+          { name: "Ripieno Bronte", desc: "crema di pistacchio di Bronte, fior di latte di Agerola, ricotta di bufala, mortadella di Modena IGP e basilico", price: 9.00 },
+          { name: "La Vera Bellezza", desc: "ripieno con fior di latte di Agerola e ricotta, all'uscita prosciutto crudo, rucola e scaglie di Parmigiano Reggiano", price: 8.00 }
+        ]
       },
-      "6-gen": {
-        dateLabel: "6 Gennaio • Epifania",
-        summaryDate: "6 Gennaio",
-        title: "Frittura, Pizza e Bibita",
-        priceMain: "15 €",
-        priceSub: "a persona",
-        courses: [
-          "Frittura",
-          "Pizza a scelta",
-          "Bibita"
-        ],
-        extra: "MENÙ DEDICATO DEL GIORNO"
+      {
+        category: "I Panini",
+        items: [
+          { name: "Pub", desc: "cotoletta, patate e fior di latte di Agerola", price: 7.50 },
+          { name: "Mammà", desc: "provola di Agerola, melanzane a funghetto e polpette di carne di scottona", price: 8.00 },
+          { name: "Completo", desc: "doppio hamburger, insalata mista, provola di Agerola e patatine fritte", price: 9.00 }
+        ]
+      },
+      {
+        category: "I Panuozzi",
+        items: [
+          { name: "Paesano", desc: "salsiccia, friarielli a km0 e provola di Agerola", price: 8.00 },
+          { name: "Profumato", desc: "pomodorini, prosciutto crudo di Parma, rucola e fior di latte di Agerola", price: 8.00 },
+          { name: "Leggero", desc: "bresaola, fior di latte di Agerola, rucola e scaglie di Parmigiano", price: 8.50 }
+        ]
+      },
+      {
+        category: "Bevande & Dolce",
+        items: [
+          { name: "Acqua Naturale", desc: "acqua minerale naturale", price: 1.50 },
+          { name: "Acqua Frizzante", desc: "acqua minerale frizzante", price: 1.50 },
+          { name: "Pizza con Nutella Ferrero", desc: "dolce con Nutella Ferrero", price: 6.00 }
+        ]
       }
-    };
+    ];
 
-    let currentKey = "8-dic";
+    let currentMode = "Asporto";
+    let selectedPayment = "SumUp";
+    let selectedCategory = "Tutte";
+    let cart = [];
 
-    const tabs = document.querySelectorAll(".date-tab");
-    const menuDateLabel = document.getElementById("menuDateLabel");
-    const menuTitle = document.getElementById("menuTitle");
-    const menuPrice = document.getElementById("menuPrice");
-    const menuCourses = document.getElementById("menuCourses");
-    const menuExtra = document.getElementById("menuExtra");
-
-    function renderMenu(key) {
-      const data = FESTIVE_MENUS[key];
-      if (!data) return;
-      currentKey = key;
-
-      menuDateLabel.textContent = data.dateLabel;
-      menuTitle.textContent = data.title;
-      menuPrice.innerHTML = `${data.priceMain}<span>${data.priceSub}</span>`;
-      menuCourses.innerHTML = data.courses
-        .map(item => `<li class="course-item"><span class="course-dot"></span>${item}</li>`)
-        .join("");
-      menuExtra.textContent = data.extra;
+    function generateOrderCode() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `LVB-${num}`;
     }
 
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        renderMenu(tab.dataset.menu);
-      });
-    });
-
-    document.getElementById("festiveBookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const selectedMenu = FESTIVE_MENUS[currentKey];
-      const nome = document.getElementById("nome").value.trim();
-      const persone = document.getElementById("persone").value;
-      const orario = document.getElementById("orario").value;
-      const telefono = document.getElementById("telefono").value.trim();
-      const note = document.getElementById("note").value.trim();
-
-      let msg = `Buongiorno pizzeria *La Vera Bellezza*, vorrei prenotare per il menù delle feste:\n\n`;
-      msg += `• *Data:* ${selectedMenu.summaryDate}\n`;
-      msg += `• *Menù:* ${selectedMenu.title}\n`;
-      msg += `• *Nome:* ${nome}\n`;
-      msg += `• *Persone:* ${persone}\n`;
-      msg += `• *Orario:* ${orario}\n`;
-      msg += `• *Telefono:* ${telefono}\n`;
-      if (note) {
-        msg += `• *Note:* ${note}\n`;
+    function pushToCucina(payload) {
+      if (liveChannel) {
+        liveChannel.postMessage(payload);
       }
-      msg += `\nResto in attesa di conferma, grazie!`;
+      try {
+        const raw = localStorage.getItem(CUCINA_STATE_KEY);
+        const state = raw ? JSON.parse(raw) : { orders: [], billRequests: [], alerts: [], reservations: [] };
+        if (!Array.isArray(state.orders)) state.orders = [];
+        if (!Array.isArray(state.billRequests)) state.billRequests = [];
+        if (!Array.isArray(state.alerts)) state.alerts = [];
+        if (!Array.isArray(state.reservations)) state.reservations = [];
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
-    });
-  </script>
-</body>
-</html>
+        if (payload.tipo === "nuovo_ordine") {
+          state.orders.unshift({
+            ...payload,
+            status: "in_attesa",
+            paid: false
+          });
+        } else if (payload.tipo === "nuova_prenotazione") {
+          state.reservations.unshift(payload);
+        }
+        localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function showFeedback(htmlContent, isError = false) {
+      const box = document.getElementById("feedbackBox");
+      box.innerHTML = htmlContent;
+      box.style.background = isError ? "#fdecec" : "#e9f8ef";
+      box.style.borderColor = isError ? "#b8292f" : "#1b6e3b";
+      box.classList.add("show");
+    }
+
+    function showBookingFeedback(htmlContent, isError = false) {
+      const box = document.getElementById("bookingFeedbackBox");
+      if (!box) return;
+      box.innerHTML = htmlContent;
+      box.style.background = isError ? "#fdecec" : "#e9f8ef";
+      box.style.borderColor = isError ? "#b8292f" : "#1b6e3b";
+      box.classList.add("show");
+    }
+
+    function renderContextFields() {
+      const box = document.getElementById("contextFields");
+      const menuSection = document.getElementById("menuSection");
+      const cartSection = document.getElementById("cartSection");
+      const stickyBar = document.getElementById("stickyOrderBar");
+
+      document.getElementById("modeBadgeLabel").textContent = currentMode;
+      document.getElementById("menuModeTitle").textContent = currentMode;
+
+      if (currentMode === "Prenotazione") {
+        menuSection.classList.add("hidden");
+        cartSection.classList.add("hidden");
+        stickyBar.classList.add("hidden");
+
+        const today = new Date().toISOString().split("T")[0];
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="bookName">Nome e Cognome (obbligatorio)</label>
+              <input type="text" id="bookName" placeholder="Es. Marco Bianchi" />
+            </div>
+            <div class="field">
+              <label for="bookPhone">Telefono (obbligatorio)</label>
+              <input type="tel" id="bookPhone" placeholder="Es. 333 9876543" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="bookDate">Data (obbligatoria)</label>
+              <input type="date" id="bookDate" value="${today}" min="${today}" />
+            </div>
+            <div class="field">
+              <label for="bookTime">Orario (obbligatorio)</label>
+              <select id="bookTime">
+                <option value="">Seleziona orario...</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+                <option value="22:00">22:00</option>
+                <option value="22:30">22:30</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="bookPeople">Numero Persone (obbligatorio)</label>
+              <input type="number" id="bookPeople" min="1" max="30" value="2" />
+            </div>
+            <div class="field">
+              <label for="bookNotes">Note (seggiolone, esterno/interno...)</label>
+              <input type="text" id="bookNotes" placeholder="Es. tavolo interno, compleanno..." />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="sendBookingBtn">Conferma Prenotazione Tavolo</button>
+          </div>
+          <div class="feedback-msg" id="bookingFeedbackBox"></div>
+        `;
+
+        document.getElementById("sendBookingBtn").addEventListener("click", handleBookingSubmit);
+        return;
+      }
+
+      menuSection.classList.remove("hidden");
+      cartSection.classList.remove("hidden");
+      stickyBar.classList.remove("hidden");
+
+      if (currentMode === "Asporto") {
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="takeawayName">Nome e Cognome (obbligatorio)</label>
+              <input type="text" id="takeawayName" placeholder="Es. Marco Bianchi" />
+            </div>
+            <div class="field">
+              <label for="takeawayPhone">Telefono (obbligatorio)</label>
+              <input type="tel" id="takeawayPhone" placeholder="Es. 333 9876543" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="takeawayTime">Orario indicativo di ritiro (facoltativo)</label>
+            <input type="text" id="takeawayTime" placeholder="Es. 20:30 / Appena pronto" />
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="delNome">Nome (obbligatorio)</label>
+              <input type="text" id="delNome" placeholder="Es. Anna" />
+            </div>
+            <div class="field">
+              <label for="delCognome">Cognome (obbligatorio)</label>
+              <input type="text" id="delCognome" placeholder="Es. Esposito" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="delVia">Via di casa (obbligatorio)</label>
+              <input type="text" id="delVia" placeholder="Es. Via Roma 12" />
+            </div>
+            <div class="field">
+              <label for="delScala">Scala (obbligatorio)</label>
+              <input type="text" id="delScala" placeholder="Es. Scala B, int. 4" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="delTelefono">Telefono (obbligatorio)</label>
+              <input type="tel" id="delTelefono" placeholder="Es. 333 1122334" />
+            </div>
+            <div class="field">
+              <label for="delTime">Fascia oraria consegna (facoltativo)</label>
+              <input type="text" id="delTime" placeholder="Es. 20:30 / Prima possibile" />
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleBookingSubmit() {
+      const nome = (document.getElementById("bookName")?.value || "").trim();
+      const telefono = (document.getElementById("bookPhone")?.value || "").trim();
+      const data = (document.getElementById("bookDate")?.value || "").trim();
+      const ora = (document.getElementById("bookTime")?.value || "").trim();
+      const persone = Math.max(1, parseInt(document.getElementById("bookPeople")?.value, 10) || 0);
+      const note = (document.getElementById("bookNotes")?.value || "").trim();
+
+      if (!nome || !telefono || !data || !ora || !persone) {
+        showBookingFeedback("Compila Nome e Cognome, Telefono, Data, Orario e Numero Persone.", true);
+        return;
+      }
+
+      const payload = {
+        id: `res_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tipo: "nuova_prenotazione",
+        nome,
+        telefono,
+        data,
+        ora,
+        persone,
+        note,
+        status: "confermata",
+        timestamp: new Date().toISOString()
+      };
+
+      pushToCucina(payload);
+      showBookingFeedback(
+        `Prenotazione registrata per <strong>${nome}</strong> (${persone} pers.) il <strong>${data}</strong> alle <strong>${ora}</strong>. Ti aspettiamo da La Vera Bellezza!`
+      );
+      document.getElementById("bookNotes").value = "";
+    }
+
+    function renderCategoryBar() {
+      const cats = ["Tutte", ...MENU_ASPORTO_DOMICILIO.map(g => g.category), "Allergeni"];
+      if (!cats.includes(selectedCategory)) selectedCategory = "Tutte";
+
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = cats.map(c => `
+        <button type="button" class="cat-pill ${c === selectedCategory ? "active" : ""}" data-cat="${c}">${c}</button>
+      `).join("");
+
+      bar.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          renderCategoryBar();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const wrap = document.getElementById("menuContainer");
+      const showItems = selectedCategory !== "Allergeni";
+      const filtered = selectedCategory === "Tutte"
+        ? MENU_ASPORTO_DOMICILIO
+        : MENU_ASPORTO_DOMICILIO.filter(g => g.category === selectedCategory);
+
+      let html = "";
+      if (showItems) {
+        html += filtered.map(group => `
+          <div class="menu-group-title">${group.category}</div>
+          ${group.items.map((item, idx) => `
+            <div class="menu-item">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-desc">${item.desc}</div>
+              </div>
+              <div class="item-right">
+                <span class="item-price">€ ${item.price.toFixed(2).replace(".", ",")}</span>
+                <button type="button" class="add-btn" onclick="addToCart('${group.category.replace(/'/g, "\\'")}', ${idx})">+ Aggiungi</button>
+              </div>
+            </div>
+          `).join("")}
+        `).join("");
+      }
+
+      if (selectedCategory === "Tutte" || selectedCategory === "Allergeni") {
+        html += `
+          <div class="menu-group-title">Allergeni</div>
+          <div class="allergeni-box">
+            <div style="font-size:13.5px;font-weight:800;color:var(--blu-notte);">
+              Elenco allergeni presenti in cucina/laboratorio (chiedere sempre conferma al personale prima dell'ordine):
+            </div>
+            <div class="allergeni-grid">
+              ${ALLERGENI_LISTA.map(a => `<div>• <strong>${a}</strong></div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      wrap.innerHTML = html;
+    }
+
+    window.addToCart = function(category, index) {
+      const group = MENU_ASPORTO_DOMICILIO.find(g => g.category === category);
+      if (!group || !group.items[index]) return;
+      const prod = group.items[index];
+      const existing = cart.find(x => x.name === prod.name && x.price === prod.price);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: prod.name, price: prod.price, qty: 1 });
+      }
+      renderCart();
+    };
+
+    window.updateQty = function(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function renderCart() {
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="font-size:14px;color:var(--muto);margin:0;">Nessun articolo selezionato.</p>`;
+      } else {
+        wrap.innerHTML = cart.map((item, i) => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong><br>
+              <span style="color:var(--muto);font-size:12.5px;">€ ${(item.price * item.qty).toFixed(2).replace(".", ",")}</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
+              <strong style="min-width:20px;text-align:center;">${item.qty}</strong>
+              <button type="button" class="qty-btn" onclick="updateQty(${i}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+      const itemCount = cart.reduce((sum, x) => sum + x.qty, 0);
+      const totalFormatted = `€ ${total.toFixed(2).replace(".", ",")}`;
+
+      document.getElementById("cartTotal").textContent = totalFormatted;
+      document.getElementById("stickyOrderCount").textContent =
+        itemCount === 0
+          ? "0 articoli nell'ordine"
+          : `${itemCount} ${itemCount === 1 ? "articolo" : "articoli"} nell'ordine`;
+      document.getElementById("stickyOrderTotal").textContent = totalFormatted;
+    }
+
+    function validateAndBuildCustomerInfo() {
+      if (currentMode === "Asporto") {
+        const nome = (document.getElementById("takeawayName")?.value || "").trim();
+        const telefono = (document.getElementById("takeawayPhone")?.value || "").trim();
+        const orario = (document.getElementById("takeawayTime")?.value || "").trim();
+        if (!nome || !telefono) {
+          showFeedback("Per l'asporto inserisci nome e cognome e telefono.", true);
+          return null;
+        }
+        return {
+          mode: "Asporto",
+          label: `Asporto — ${nome} (${telefono})${orario ? " • Ritiro: " + orario : ""}`,
+          nome,
+          telefono,
+          orario
+        };
+      }
+
+      const nome = (document.getElementById("delNome")?.value || "").trim();
+      const cognome = (document.getElementById("delCognome")?.value || "").trim();
+      const via = (document.getElementById("delVia")?.value || "").trim();
+      const scala = (document.getElementById("delScala")?.value || "").trim();
+      const telefono = (document.getElementById("delTelefono")?.value || "").trim();
+      const orario = (document.getElementById("delTime")?.value || "").trim();
+
+      if (!nome || !cognome || !via || !scala || !telefono) {
+        showFeedback("Per il domicilio sono obbligatori Nome, Cognome, Via di casa, Scala e Telefono.", true);
+        return null;
+      }
+
+      return {
+        mode: "Domicilio",
+        label: `Domicilio — ${nome} ${cognome} • ${via}, Scala: ${scala} • Tel: ${telefono}${orario ? " • Ora: " + orario : ""}`,
+        nome,
+        cognome,
+        via,
+        scala,
+        telefono,
+        orario
+      };
+    }
+
+    document.getElementById("jumpToCartBtn").addEventListener
